@@ -17,10 +17,19 @@ public class HotKeyManager
 
     public void Register()
     {
-        capi.Input.RegisterHotKey("WNG_V", Lang.Get("WNG V"), GlKeys.V, HotkeyType.GUIOrOtherControls, false, false, false);
+        capi.Input.RegisterHotKey("WNG_V", Lang.Get("WNG V"), GlKeys.V, HotkeyType.GUIOrOtherControls);
         capi.Input.SetHotKeyHandler("WNG_V", Action);
 
-        capi.Input.RegisterHotKey("WNG_LEFT", "WNG Left Mouse", (GlKeys)(KeyCombination.MouseStart + (int)EnumMouseButton.Left), HotkeyType.MouseControls, false, false, false);
+        capi.Input.RegisterHotKey("WNG_E", Lang.Get("WNG E"), GlKeys.E, HotkeyType.GUIOrOtherControls);
+        capi.Input.SetHotKeyHandler("WNG_E", Action);
+
+        capi.Input.RegisterHotKey("WNG_M", Lang.Get("WNG M"), GlKeys.M, HotkeyType.GUIOrOtherControls);
+        capi.Input.SetHotKeyHandler("WNG_M", Action);
+
+        capi.Input.RegisterHotKey("WNG_H", Lang.Get("WNG H"), GlKeys.H, HotkeyType.GUIOrOtherControls);
+        capi.Input.SetHotKeyHandler("WNG_H", Action);
+
+        capi.Input.RegisterHotKey("WNG_LEFT", "WNG Left Mouse", (GlKeys)(KeyCombination.MouseStart + (int)EnumMouseButton.Left), HotkeyType.MouseControls);
         capi.Input.SetHotKeyHandler("WNG_LEFT", Action);
 
         capi.Input.RegisterHotKey("WNG_RIGHT", "WNG Right Mouse", (GlKeys)(KeyCombination.MouseStart + (int)EnumMouseButton.Right), HotkeyType.GUIOrOtherControls);
