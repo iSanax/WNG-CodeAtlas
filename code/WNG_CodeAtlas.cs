@@ -19,16 +19,14 @@ public class WNG_CodeAtlas : ModSystem
 
     private void ResetHotkeys()
     {
-        var left = capi.Input.GetHotKeyByCode(Constans.Left.HotkeyCode);
-        if (left != null)
+        foreach (var hotkey in Constans.GetHotkeys())
         {
-            left.CurrentMapping = left.DefaultMapping.Clone();
-        }
+            var registeredHotkey = capi.Input.GetHotKeyByCode(hotkey.HotkeyCode);
 
-        var right = capi.Input.GetHotKeyByCode(Constans.Right.HotkeyCode);
-        if (right != null)
-        {
-            right.CurrentMapping = right.DefaultMapping.Clone();
+            if (registeredHotkey != null)
+            {
+                registeredHotkey.CurrentMapping = registeredHotkey.DefaultMapping.Clone();
+            }
         }
     }
 

@@ -16,14 +16,17 @@ public class HotKeyManager
 
     public void Register()
     {
-        capi.Input.RegisterHotKey(Constans.Left.HotkeyCode, Constans.Left.Name, Constans.Left.Key, HotkeyType.GUIOrOtherControls);
-        capi.Input.SetHotKeyHandler(Constans.Left.HotkeyCode, Action);
-
-        capi.Input.RegisterHotKey(Constans.Right.HotkeyCode, Constans.Right.Name, Constans.Right.Key, HotkeyType.GUIOrOtherControls);
-        capi.Input.SetHotKeyHandler(Constans.Right.HotkeyCode, Action);
+        foreach (var hotkey in Constans.GetHotkeys())
+        {
+            CreateHotKey(hotkey);
+        }
     }
 
-
+    private void CreateHotKey(WNGHotkey hotKey)
+    {
+        capi.Input.RegisterHotKey(hotKey.HotkeyCode, hotKey.Name, hotKey.Key, HotkeyType.GUIOrOtherControls);
+        capi.Input.SetHotKeyHandler(hotKey.HotkeyCode, Action);
+    }
 
     private bool Action(KeyCombination comb)
     {

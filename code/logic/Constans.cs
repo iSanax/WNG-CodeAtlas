@@ -1,4 +1,5 @@
-﻿using System.Xml.Linq;
+﻿using System.Reflection;
+using System.Xml.Linq;
 using Vintagestory.API.Client;
 using Vintagestory.API.Common;
 
@@ -6,29 +7,23 @@ namespace WNG_CodeAtlas;
 
 public static class Constans
 {
-    public static readonly Hotkey Left = new(
+    public static readonly WNGHotkey MouseLeft = new(
         hotkeyCode: "WNG_LEFT",
         name: "WNG Left Mouse",
         key: (GlKeys)(KeyCombination.MouseStart + (int)EnumMouseButton.Left)
     );
 
-    public static readonly Hotkey Right = new(
+    public static readonly WNGHotkey MouseRight = new(
         hotkeyCode: "WNG_RIGHT",
         name: "WNG Right Mouse",
         key: (GlKeys)(KeyCombination.MouseStart + (int)EnumMouseButton.Right)
     );
 
-    public class Hotkey
+    public static IEnumerable<WNGHotkey> GetHotkeys()
     {
-        public string HotkeyCode { get; }
-        public string Name { get; }
-        public GlKeys Key { get; }
-
-        public Hotkey(string hotkeyCode, string name, GlKeys key)
-        {
-            HotkeyCode = hotkeyCode;
-            Name = name;
-            Key = key;
-        }
+        return typeof(Constans)
+            .GetFields(BindingFlags.Public | BindingFlags.Static)
+            .Where(f => f.FieldType == typeof(WNGHotkey))
+            .Select(f => (WNGHotkey)f.GetValue(null)!);
     }
 }
