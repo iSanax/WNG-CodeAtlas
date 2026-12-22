@@ -17,9 +17,6 @@ public class HotKeyManager
 
     public void Register()
     {
-        capi.Input.RegisterHotKey("WNG_V", Lang.Get("WNG V"), GlKeys.V, HotkeyType.GUIOrOtherControls);
-        capi.Input.SetHotKeyHandler("WNG_V", Action);
-
         capi.Input.RegisterHotKey("WNG_LEFT", "WNG Left Mouse", (GlKeys)(KeyCombination.MouseStart + (int)EnumMouseButton.Left), HotkeyType.MouseControls);
         capi.Input.SetHotKeyHandler("WNG_LEFT", Action);
 
@@ -67,8 +64,6 @@ public class HotKeyManager
 
             return true;
         }
-
-        capi.ShowChatMessage("[WNG] Nie patrzysz na żaden obiekt.");
 
         return true;
     }
