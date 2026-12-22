@@ -1,4 +1,5 @@
-﻿using Vintagestory.API.Client;
+﻿using System.Globalization;
+using Vintagestory.API.Client;
 using Vintagestory.API.Common;
 
 namespace WNG_CodeAtlas;
@@ -18,14 +19,9 @@ public class HotKeyManager
     {
         foreach (var hotkey in Constans.GetHotkeys())
         {
-            CreateHotKey(hotkey);
+            capi.Input.RegisterHotKey(hotkey.HotkeyCode, hotkey.Name, hotkey.Key, HotkeyType.GUIOrOtherControls);
+            capi.Input.SetHotKeyHandler(hotkey.HotkeyCode, Action);
         }
-    }
-
-    private void CreateHotKey(WNGHotkey hotKey)
-    {
-        capi.Input.RegisterHotKey(hotKey.HotkeyCode, hotKey.Name, hotKey.Key, HotkeyType.GUIOrOtherControls);
-        capi.Input.SetHotKeyHandler(hotKey.HotkeyCode, Action);
     }
 
     private bool Action(KeyCombination comb)
