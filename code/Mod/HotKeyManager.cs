@@ -1,6 +1,5 @@
 ﻿using Vintagestory.API.Client;
 using Vintagestory.API.Common;
-using Vintagestory.API.Config;
 
 namespace WNG_CodeAtlas;
 
@@ -17,12 +16,14 @@ public class HotKeyManager
 
     public void Register()
     {
-        capi.Input.RegisterHotKey("WNG_LEFT", "WNG Left Mouse", (GlKeys)(KeyCombination.MouseStart + (int)EnumMouseButton.Left), HotkeyType.MouseControls);
-        capi.Input.SetHotKeyHandler("WNG_LEFT", Action);
+        capi.Input.RegisterHotKey(Constans.Left.HotkeyCode, Constans.Left.Name, Constans.Left.Key, HotkeyType.GUIOrOtherControls);
+        capi.Input.SetHotKeyHandler(Constans.Left.HotkeyCode, Action);
 
-        capi.Input.RegisterHotKey("WNG_RIGHT", "WNG Right Mouse", (GlKeys)(KeyCombination.MouseStart + (int)EnumMouseButton.Right), HotkeyType.GUIOrOtherControls);
-        capi.Input.SetHotKeyHandler("WNG_RIGHT", Action);
+        capi.Input.RegisterHotKey(Constans.Right.HotkeyCode, Constans.Right.Name, Constans.Right.Key, HotkeyType.GUIOrOtherControls);
+        capi.Input.SetHotKeyHandler(Constans.Right.HotkeyCode, Action);
     }
+
+
 
     private bool Action(KeyCombination comb)
     {

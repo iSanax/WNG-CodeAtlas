@@ -1,44 +1,44 @@
-﻿using HarmonyLib;
-using Vintagestory.API.Client;
+﻿using Vintagestory.API.Client;
 using Vintagestory.API.Common;
 
 namespace WNG_CodeAtlas;
 
 public class WNG_CodeAtlas : ModSystem
 {
-    public const string HarmonyID = "WNG_Test";
-    private Harmony? harmony;
+    private ICoreClientAPI capi;
 
     public override void StartClientSide(ICoreClientAPI api)
     {
-        harmony = new Harmony(HarmonyID);
-        harmony.UnpatchAll(HarmonyID);
-
-        try
-        {
-            harmony.PatchAll(typeof(WNG_CodeAtlas).Assembly);
-        }
-        catch
-        {
-            harmony.UnpatchAll(HarmonyID);
-            harmony = null;
-            throw;
-        }
+        capi = api;
 
         var hotkeyHandler = new HotKeyManager(api);
         hotkeyHandler.Register();
+
+        capi.Event.LevelFinalize += ResetHotkeys;
+    }
+
+    private void ResetHotkeys()
+    {
+        var left = capi.Input.GetHotKeyByCode(Constans.Left.HotkeyCode);
+        if (left != null)
+        {
+            left.CurrentMapping = left.DefaultMapping.Clone();
+        }
+
+        var right = capi.Input.GetHotKeyByCode(Constans.Right.HotkeyCode);
+        if (right != null)
+        {
+            right.CurrentMapping = right.DefaultMapping.Clone();
+        }
     }
 
     public override void Dispose()
     {
-        try
+        if (capi != null)
         {
-            harmony?.UnpatchAll(HarmonyID);
+            capi.Event.LevelFinalize -= ResetHotkeys;
         }
-        finally
-        {
-            harmony = null;
-            base.Dispose();
-        }
+
+        base.Dispose();
     }
 }
