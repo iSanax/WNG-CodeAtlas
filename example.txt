@@ -1,86 +1,18 @@
-# "game:{category}"
-ore: # "game:ore-{quality}-{ore}-{stone}"
-    format: "{ore} ({quality})"
-    looseores: true
-        format: "{ore}"
-    copper:
-        type:
-            - nativecopper
-            - malachite
-
-flower: # "game:flower-{name}-{type}"
-    format: "{name} ({type})"
-    custom:
-        - lupine: "Lupine {color}" # "game:flower-lupine-{color}-free"
-        - croton: "Croton ({variant} {color})" # "game:flower-croton-{size}-{variant}-{color}"
-
-creature: # "game:creature-{entity}-{type}-{age}-{gender}"
-    format: "{entity} ({type} - {gender})"
-    trader: # "game:creature-trader-{gender}-{variant}-{climate}"
-        format: "Trader {variant}"
-        type:
-            - agriculture
-            - artisan
-            - buildmaterials
-            - clothing
-            - commodities
-            - furniture
-            - luxuries
-            - survivalgoods
-            - treasurehunter
-
-    cat: # "game:creature-cat-{variant}-{age}-{gender}"
-        format: "{variant}"
-        type:
-            - cheetah
-            - jaguar
-            - leopard
-            - leopardsnow
-            - lion
-            - puma
-            - tiger
-
-boat:  # "game:boat-{variant}-{material}}"
-    format: "{variant} ({material})"
-
-custom: # "game:{category}-{material}..."
-    category:
-        - leavesbranchy
-        - leaves
-        - sapling
-        - logquad-barkedcorner
-        - logquad-debarkedcorner
-        - logquad-placed
-        - logquad-debarked
-        - log-placed
-        - debarkedlog
-        - plankstairs
-        - planks
-        - plankslab
-    format: "{material}"
-
-
-
-###################################################################
+Kazda kategoria czy "game:trader" "game:ore" będzie miała wałsny "nazwa_kategorii"/plik bo moga się różnić z propery przedstawiam uniwersalny schemat
+"nazwa_kategorii.yaml
+nazwa_kategorii:
+  nazwa_grupy:
+    format: "{var1} {var2} {var3}"
+    match:
+      - block_1
+      - block_2
+"
+przykład plik ore.yaml
+"ore.yaml
 ore:
-    "ore-rich-nativecopper-phyllite",
-    "ore-poor-malachite-limestone",
-mammal:
-	"creature-wolf-eurasian-*", 
-	"creature-hyena-spotted-*",	"creature-hyena-striped-*",
-	"creature-fox-red-*", "creature-fox-arctic-*",
-	"creature-raccoon-common-*",
-	"creature-hare-cape-*", "creature-hare-european-*", "creature-hare-indian-*", "creature-hare-jackblack-*", "creature-hare-scrub-*",
-	"creature-bear-black-adult-*", "creature-bear-brown-adult-*", "creature-bear-sun-adult-*", "creature-bear-panda-adult-*", "creature-bear-polar-adult-*",
-	"creature-camel-dromedary-*",
-	"creature-tamedcamel-dromedary-adult-*",
-	"creature-cat-cheetah-*", "creature-cat-jaguar-*", "creature-cat-leopard-*", "creature-cat-leopardsnow-*", "creature-cat-lion-*", "creature-cat-puma-*", "creature-cat-tiger-*",
-
-
-agriculture, artisan, buildmaterials, clothing, commodities, furniture, luxuries, survivalgoods, treasurehunter
-	"trader-male-agriculture-cold", "trader-male-agriculture-temperate", "trader-male-agriculture-desert",
-	"trader-male-artisan-cold", "trader-male-artisan-temperate", "trader-male-artisan-desert",
-	"trader-male-buildmaterials-cold", "trader-male-buildmaterials-temperate", "trader-male-buildmaterials-desert",
-	"trader-female-agriculture-cold", "trader-female-agriculture-temperate", "trader-female-agriculture-desert",
-	"trader-female-artisan-cold", "trader-female-artisan-temperate", "trader-female-artisan-desert",
-	"trader-female-buildmaterials-cold", "trader-female-buildmaterials-temperate", "trader-female-buildmaterials-desert",
+  copper:
+    format: "$0 {grade} {type} {rock}"
+    match:
+      - nativecopper
+      - malachite
+"
