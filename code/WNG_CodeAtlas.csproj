@@ -1,0 +1,69 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>WNG_CodeAtlas</AssemblyName>
+    <OutputType>Library</OutputType>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <GamePath>D:\Game\Vintagestory\</GamePath>
+    <OutputPath>$(AppData)\VintagestoryData\Mods\WNG - Test\</OutputPath>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+    <ProduceReferenceAssembly>false</ProduceReferenceAssembly>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Remove="Directory.Build.props" />
+  </ItemGroup>
+
+  <ItemGroup>
+  
+    <Reference Include="VintagestoryAPI">
+      <HintPath>$(GamePath)VintagestoryAPI.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+
+    <Reference Include="VintagestoryLib">
+      <HintPath>$(GamePath)VintagestoryLib.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+
+    <Reference Include="VintagestoryClient">
+      <HintPath>$(GamePath)VintagestoryClient.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+
+    <Reference Include="HarmonyLib">
+      <HintPath>$(GamePath)Lib\0Harmony.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+
+    <Reference Include="Cairo">
+      <HintPath>$(GamePath)Lib\cairo-sharp.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>$(GamePath)Lib\Newtonsoft.Json.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+
+    <Reference Include="VSEssentials">
+      <HintPath>$(GamePath)Mods\VSEssentials.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+
+  </ItemGroup>
+
+  <Target Name="CopyDllToModFolder" AfterTargets="Build">
+    <MakeDir Directories="$(MSBuildProjectDirectory)\..\mod\" />
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(MSBuildProjectDirectory)\..\mod\" SkipUnchangedFiles="true" />
+  </Target>
+  
+</Project>
