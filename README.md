@@ -1,3 +1,5 @@
+# WNG CodeAtlas [1.1.0]
+
 Hi, thanks in advance for the help.
 The goal of this mod is to finish rewriting a feature that will allow remembering waypoints along with their name, icon, and color—regardless of which mod they come from.
 iSanax
