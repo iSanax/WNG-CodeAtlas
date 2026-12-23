@@ -1,7 +1,4 @@
-﻿using System.Globalization;
-using Vintagestory.API.Client;
-using Vintagestory.API.Common;
-using Vintagestory.API.Common.Entities;
+﻿using Vintagestory.API.Client;
 
 namespace WNG_CodeAtlas;
 
@@ -42,16 +39,18 @@ public class HotKeyManager
                  entity.Properties.Variant
              );
 
-            capi.ShowChatMessage($"");
-            capi.ShowChatMessage($"Name: {entity.GetName()}");
-            capi.ShowChatMessage($"Code: " + entity.Code);
+            if (ConfigManager.Get.isDebug) {
+                capi.ShowChatMessage($"");
+                capi.ShowChatMessage($"Name: {entity.GetName()}");
+                capi.ShowChatMessage($"Code: " + entity.Code);
 
-            capi.ShowChatMessage(entity.GetType().FullName);
-            foreach (var variant in entity.Properties.Variant)
-            {
-                capi.ShowChatMessage(
-                    $"Variant: {variant.Key} = {variant.Value}"
-                );
+                capi.ShowChatMessage(entity.GetType().FullName);
+                foreach (var variant in entity.Properties.Variant)
+                {
+                    capi.ShowChatMessage(
+                        $"Variant: {variant.Key} = {variant.Value}"
+                    );
+                }
             }
 
             return true;
@@ -69,17 +68,20 @@ public class HotKeyManager
                 block.Variant
             );
 
-            capi.ShowChatMessage($"");
-            capi.ShowChatMessage($"Name: {block.GetPlacedBlockName(capi.World, blockSelection.Position)}");
-            capi.ShowChatMessage($"Code: {block.Code}");
-            capi.ShowChatMessage($"Material: {block.BlockMaterial}");
-
-            capi.ShowChatMessage(block.GetType().FullName);
-            foreach (var variant in block.Variant)
+            if (ConfigManager.Get.isDebug)
             {
-                capi.ShowChatMessage(
-                    $"Variant: {variant.Key} = {variant.Value}"
-                );
+                capi.ShowChatMessage($"");
+                capi.ShowChatMessage($"Name: {block.GetPlacedBlockName(capi.World, blockSelection.Position)}");
+                capi.ShowChatMessage($"Code: {block.Code}");
+                capi.ShowChatMessage($"Material: {block.BlockMaterial}");
+
+                capi.ShowChatMessage(block.GetType().FullName);
+                foreach (var variant in block.Variant)
+                {
+                    capi.ShowChatMessage(
+                        $"Variant: {variant.Key} = {variant.Value}"
+                    );
+                }
             }
 
             return true;

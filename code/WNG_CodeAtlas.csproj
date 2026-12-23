@@ -19,6 +19,12 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Compile Remove="logic\2\**" />
+    <EmbeddedResource Remove="logic\2\**" />
+    <None Remove="logic\2\**" />
+  </ItemGroup>
+
+  <ItemGroup>
     <None Remove="Directory.Build.props" />
   </ItemGroup>
 
