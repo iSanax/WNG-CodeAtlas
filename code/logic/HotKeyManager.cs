@@ -37,13 +37,16 @@ public class HotKeyManager
         if (entitySelection?.Entity != null)
         {
             var entity = entitySelection.Entity;
-            //bool added = collector.AddEntityCode(
-            //     entity.Code.ToString()
-            // );
+            bool added = collector.AddEntityCode(
+                 entity.Code.ToString(),
+                 entity.Properties.Variant
+             );
 
             capi.ShowChatMessage($"");
             capi.ShowChatMessage($"Name: {entity.GetName()}");
             capi.ShowChatMessage($"Code: " + entity.Code);
+
+            capi.ShowChatMessage(entity.GetType().FullName);
             foreach (var variant in entity.Properties.Variant)
             {
                 capi.ShowChatMessage(
@@ -60,16 +63,18 @@ public class HotKeyManager
         {
             var block = blockSelection.Block;
             var position = blockSelection.Position;
-            //bool added = collector.AddBlockCode(
-            //    block.Code.ToString()
-            //);
+
+            bool added = collector.AddBlockCode(
+                block.Code.ToString(),
+                block.Variant
+            );
 
             capi.ShowChatMessage($"");
             capi.ShowChatMessage($"Name: {block.GetPlacedBlockName(capi.World, blockSelection.Position)}");
             capi.ShowChatMessage($"Code: {block.Code}");
             capi.ShowChatMessage($"Material: {block.BlockMaterial}");
-            capi.ShowChatMessage($"Replaceable: {block.Replaceable}");
 
+            capi.ShowChatMessage(block.GetType().FullName);
             foreach (var variant in block.Variant)
             {
                 capi.ShowChatMessage(

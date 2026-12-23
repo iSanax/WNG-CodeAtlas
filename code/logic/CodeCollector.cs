@@ -1,5 +1,6 @@
 ﻿using System.Text;
 using Vintagestory.API.Client;
+using Vintagestory.API.Common;
 
 namespace WNG_CodeAtlas;
 
@@ -32,14 +33,22 @@ public class CodeCollector
         LoadExisting(blocksFile, blocks);
     }
 
-    public bool AddEntityCode(string code)
+    public bool AddEntityCode(string code, Vintagestory.API.Datastructures.OrderedDictionary<string, string> variants)
     {
-        return AddCode(code, entities, entitiesFile);
+        return AddCode(
+            $"{code} [ {string.Join(", ", variants.Select(v => $"{v.Key} = {v.Value}"))} ]",
+            entities, 
+            entitiesFile
+        );
     }
 
-    public bool AddBlockCode(string code)
+    public bool AddBlockCode(string code, Vintagestory.API.Util.RelaxedReadOnlyDictionary<string, string> variants)
     {
-        return AddCode(code, blocks, blocksFile);
+        return AddCode(
+            $"{code} [ {string.Join(", ", variants.Select(v => $"{v.Key} = {v.Value}"))} ]",
+            blocks, 
+            blocksFile
+        );
     }
 
     private bool AddCode(
