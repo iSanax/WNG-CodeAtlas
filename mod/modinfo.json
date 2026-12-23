@@ -1,7 +1,7 @@
 {
   "type": "code",
   "modid": "wngcodeatlas",
-  "name": "WNG CodeAtlas",
+  "name": "WNG-CodeAtlas",
   "authors": ["iSanax"],
   "description": "Data is generated and stored locally in the save folder under the specified file names. It is used exclusively for the development and improvement of WNG features. No data is transmitted or shared externally, so users do not need to worry about their privacy.",
   "version": "1.1.0",
