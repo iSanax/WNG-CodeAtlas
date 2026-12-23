@@ -16,3 +16,121 @@ ore:
       - nativecopper
       - malachite
 "
+
+
+{
+  "ore": {
+    "format": "$0 ({grade})",
+    "copper": {
+      "format": "$0 {grade} {type} {rock}",
+      "type": ["nativecopper", "malachite"]
+    },
+    "gold": {
+      "type": ["quartz_nativegold"]
+    }
+  },
+  "crop": {
+    "format": "$0 {type} stage {stage}",
+    "licorice": {
+      "type": ["licorice"]
+    }
+  },
+  "wood": {
+    "format": "$0 {wood}",
+    "acacia": {
+      "wood": ["acacia"]
+    }
+  }
+}
+
+
+game:kategoria_1-medium-nativecopper-andesite [ grade = medium, type = nativecopper, rock = andesite ]
+
+{
+  "kategoria_1": {
+    "format": "$0 ({grade})",
+    "własna_nazwa_grupy": {
+      "format": "$0 {type} {wood}",
+      "type": ["nativecopper", "malachite"]
+    }
+  }
+}
+
+----------------------------------------
+
+
+Celem jest stworzenie grupowania różnych obiektów które zostaną dosowane do Waypointa który skłąda się z nazwy ikony i koloru.Przyklady grup
+
+
+Ta sama ikona kolor i nazwa
+game:fruitingbush-grown-strawberry-free [ state = grown, type = strawberry, cover = free ]
+game:fruitingbush-wild-strawberry-free [ state = wild, type = strawberry, cover = free ]
+game:fruitingbushcutting-strawberry-free [ type = strawberry, cover = free ]
+
+ta sama ikona i nazwa , różny kolor
+game:ore-medium-nativecopper-andesite [ grade = medium, type = nativecopper, rock = andesite ]
+game:ore-poor-malachite-limestone [ grade = poor, type = malachite, rock = limestone ]
+
+Tasama ikona, różna nazwa i kolor
+game:rawclay-blue-none [ type = blue, grasscoverage = none ]
+game:rawclay-fire-none [ type = fire, grasscoverage = none ]
+game:rawclay-red-none [ type = red, grasscoverage = none ]
+
+{
+  "blocks": {
+    "flower": {
+      "game:flower:bluebell": {
+        "name": "Bluebell",
+        "icon": "bluebell",
+        "color": "#5749BF"
+      },
+      "ghostpipe": {
+        "icon": "ghost_pipe",
+        "targets": {
+          "game:flower:ghostpipepink": {
+            "name": "Ghost pipe",
+            "color": "#CEA793"
+          },
+          "game:flower:ghostpipered": {
+            "name": "Ghost pipe",
+            "color": "#AE7371"
+          },
+          "game:flower:ghostpipewhite": {
+            "name": "Ghost pipe",
+            "color": "#EFE8E0"
+          }
+        }
+      },
+    }
+    "mushroom": {
+      "game:mushroom:edible_non_psychedelic": {
+        "names": {
+          "game:mushroom:beardedtooth": "Soplówka jeżowata",
+          "game:mushroom:chickenofthewoods": "Żółciak siarkowy",
+          "game:mushroom:fieldmushroom": "Field mushroom",
+          "game:mushroom:lobster": "Podgrzybnica gołąbkowa",
+          "game:mushroom:paddystraw": "Pochwiak wielkopochwowy",
+          "game:mushroom:pinkoyster": "Boczniak różowy",
+          "game:mushroom:redwinecap": "Pierścieniak uprawny",
+          "game:mushroom:witchhat": "Wilgotnica czerniejąca"
+        },
+        "icon": "mushroom_edible_non_psychedelic",
+        "color": "#0AA349"
+      },
+    },
+    "ore": {
+      "copper": {
+        "icon": "copper",
+        "name": "Copper ore",
+        "targets": {
+          "game:ore:malachite": {
+            "color": "#2C9B58"
+          },
+          "game:ore:nativecopper": {
+            "color": "#D04B0A"
+          }
+        }
+      },
+    }
+  }
+}
