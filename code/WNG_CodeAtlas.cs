@@ -33,15 +33,14 @@ public class WNG_CodeAtlas : ModSystem
         }
     }
 
-    //  /wmg-debug
     private void ChatCommands()
     {
-        capi.ChatCommands.Create("wmg")
+        capi.ChatCommands.Create("wng")
             .WithDescription("Toggle debug mode")
             .RequiresPrivilege(Privilege.controlserver)
             .HandleWith(args =>
             {
-                ConfigManager.Get.isDebug = !ConfigManager.Get.isDebug;
+                ConfigManager.ToggleDebug(capi);
 
                 return TextCommandResult.Success(
                     $"Debug mode: {(ConfigManager.Get.isDebug ? "ON" : "OFF")}"
