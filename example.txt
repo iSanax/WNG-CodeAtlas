@@ -1,136 +1,46 @@
-Kazda kategoria czy "game:trader" "game:ore" będzie miała wałsny "nazwa_kategorii"/plik bo moga się różnić z propery przedstawiam uniwersalny schemat
-"nazwa_kategorii.yaml
-nazwa_kategorii:
-  nazwa_grupy:
-    format: "{var1} {var2} {var3}"
-    match:
-      - block_1
-      - block_2
-"
-przykład plik ore.yaml
-"ore.yaml
-ore:
-  copper:
-    format: "$0 {grade} {type} {rock}"
-    match:
-      - nativecopper
-      - malachite
-"
+ModConfig
 
+game:flower-croton-small-lemongreen-crimson [ type = croton, size = small, color = lemongreen-crimson ]
+game:flower-edelweiss-free [ flower = edelweiss, cover = free ]
 
 {
-  "ore": {
-    "format": "$0 ({grade})",
-    "copper": {
-      "format": "$0 {grade} {type} {rock}",
-      "type": ["nativecopper", "malachite"]
+    "flower": {
+        "format": "$0 ({color})"
+        "variant": ["flower|type", "color"]
     },
-    "gold": {
-      "type": ["quartz_nativegold"]
+    "ore": {
+        "format": "$0 ({grade})"
+        "variant": ["type"]
     }
-  },
-  "crop": {
-    "format": "$0 {type} stage {stage}",
-    "licorice": {
-      "type": ["licorice"]
-    }
-  },
-  "wood": {
-    "format": "$0 {wood}",
-    "acacia": {
-      "wood": ["acacia"]
-    }
-  }
 }
 
-
-game:kategoria_1-medium-nativecopper-andesite [ grade = medium, type = nativecopper, rock = andesite ]
-
-{
-  "kategoria_1": {
-    "format": "$0 ({grade})",
-    "własna_nazwa_grupy": {
-      "format": "$0 {type} {wood}",
-      "type": ["nativecopper", "malachite"]
-    }
-  }
-}
-
-----------------------------------------
-
-
-Celem jest stworzenie grupowania różnych obiektów które zostaną dosowane do Waypointa który skłąda się z nazwy ikony i koloru.Przyklady grup
-
-
-Ta sama ikona kolor i nazwa
-game:fruitingbush-grown-strawberry-free [ state = grown, type = strawberry, cover = free ]
-game:fruitingbush-wild-strawberry-free [ state = wild, type = strawberry, cover = free ]
-game:fruitingbushcutting-strawberry-free [ type = strawberry, cover = free ]
-
-ta sama ikona i nazwa , różny kolor
 game:ore-medium-nativecopper-andesite [ grade = medium, type = nativecopper, rock = andesite ]
 game:ore-poor-malachite-limestone [ grade = poor, type = malachite, rock = limestone ]
 
-Tasama ikona, różna nazwa i kolor
-game:rawclay-blue-none [ type = blue, grasscoverage = none ]
-game:rawclay-fire-none [ type = fire, grasscoverage = none ]
-game:rawclay-red-none [ type = red, grasscoverage = none ]
+ModConfig służy do ładwego dodawania waypoinów można traktowac to jak uzupełnianie formularza:
+- format: jak pierwszy raz mamy styczność z blokiem nakierujemy na blok i klikamy przycisk "V" pobierane są informacje z blok z tego skłądamy dane,
+wiec pokazuje nam się nazwa z "block.GetPlacedBlockName(capi.World, blockSelection.Position)" w polu nazwa w oknie dodaj waypointa, nazwę reprezentujemy z config w polu "format" za pomocą "$0",
+przykładowo nakierjuemy na "game:ore-medium-nativecopper-andesite" uzupełnia się nam nazwa "Ruda miedzi rodzimej", i zastanie utworzony waypoint z nazwą ustawioną przez gracza + ustawienia w ModConfig
+"$0 ({grade})", którą będzie "Ruda miedzi rodzimej (Medium)", więć "(Medium)" jest dodany później automatycznie dodany po zapisaniu, a konretnie nazwa z textfield jest wstrzyknieta za "$0".
+Po zapisaniu waypointa zostaje zapisany dane którey będą później automatycznie uzupełniane aby nie było trzeba tego robić za każdym razem.
+
+ModData
 
 {
-  "blocks": {
-    "flower": {
-      "game:flower:bluebell": {
-        "name": "Bluebell",
-        "icon": "bluebell",
-        "color": "#5749BF"
-      },
-      "ghostpipe": {
-        "icon": "ghost_pipe",
-        "targets": {
-          "game:flower:ghostpipepink": {
-            "name": "Ghost pipe",
-            "color": "#CEA793"
-          },
-          "game:flower:ghostpipered": {
-            "name": "Ghost pipe",
-            "color": "#AE7371"
-          },
-          "game:flower:ghostpipewhite": {
-            "name": "Ghost pipe",
-            "color": "#EFE8E0"
-          }
-        }
-      },
+  "icon_edelweiss": {
+    "flower|flower=edelweiss|color=null": {
+      "format": "moja_nazwa ({color})"
+      "color": "#32d67c"
     }
-    "mushroom": {
-      "game:mushroom:edible_non_psychedelic": {
-        "names": {
-          "game:mushroom:beardedtooth": "Soplówka jeżowata",
-          "game:mushroom:chickenofthewoods": "Żółciak siarkowy",
-          "game:mushroom:fieldmushroom": "Field mushroom",
-          "game:mushroom:lobster": "Podgrzybnica gołąbkowa",
-          "game:mushroom:paddystraw": "Pochwiak wielkopochwowy",
-          "game:mushroom:pinkoyster": "Boczniak różowy",
-          "game:mushroom:redwinecap": "Pierścieniak uprawny",
-          "game:mushroom:witchhat": "Wilgotnica czerniejąca"
-        },
-        "icon": "mushroom_edible_non_psychedelic",
-        "color": "#0AA349"
-      },
+  },
+  "icon_copper": {
+    "ore|type=nativecopper": {
+      "format": "Ruda miedzi rodzimej ({grade})"
+      "color": "#efa803"
     },
-    "ore": {
-      "copper": {
-        "icon": "copper",
-        "name": "Copper ore",
-        "targets": {
-          "game:ore:malachite": {
-            "color": "#2C9B58"
-          },
-          "game:ore:nativecopper": {
-            "color": "#D04B0A"
-          }
-        }
-      },
+    "ore|type=malachite": {
+      "format": "Ryda malachitu ({grade})"
+      "color": "#32d67c"
     }
   }
 }
