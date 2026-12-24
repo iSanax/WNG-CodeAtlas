@@ -97,7 +97,7 @@ UserCase:
 Wynik:
 Ruda miedzi rodzimej (rich)
 
-## 5. Ważne szczegóły, które rozumiem
+## 5. Ważne szczegóły
 1. ModConfig nie zawiera danych waypointów gracza. Określa tylko sposób klasyfikacji i formatowania.
 2. ModData jest tworzony i uzupełniany przez gracza podczas odkrywania nowych obiektów.
 3. variant z ModConfig służy do ustalenia, jakie pola mają identyfikować grupę.
