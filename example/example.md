@@ -99,6 +99,7 @@ Przykładowo gracz wcześniej zapisał:
     "color": "#efa803"
   }
 }
+```
 Później znajduje nowy blok:
 ```txt
 game:ore-rich-nativecopper-chalk
