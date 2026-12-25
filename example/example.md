@@ -79,6 +79,17 @@ Przykładowa struktura:
         }
       ]
     }
+  },
+  "icon_bone": {
+    "bonysoil":{
+      "format": "$0",
+      "variants": [
+        "": {
+          "name": "Bony soil",
+          "color": "#ffffff"
+        }
+      ]
+    }
   }
 }
 ```
