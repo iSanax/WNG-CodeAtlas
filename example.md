@@ -15,13 +15,13 @@ ModConfig określa:
 - flower, ore – rodzinę obiektów rozpoznawaną po pierwszym członie kodu po game:.
 - variant – pola używane do identyfikowania grupy.
 - format – szablon nazwy waypointa.
-- $0 – miejsce, w którym zostanie wstawiona nazwa wpisana przez gracza w formularzu.
+- $0 – miejsce, w którym zostanie wstawiona nazwa wpisana przez gracza w formularzu, po zapisaniu reguły $0 jest zastępowane przez name z dopasowanego wpisu variants.
 - {grade}, {color} itd. – wartości pobierane z Variant.
 
 ## 2. Proces tworzenia waypointa
 Przykład: gracz celuje w:
 ```txt
-game:ore-medium-nativecopper-chalk
+game:ore-medium-nativecopper-andesite
 Variant:
 grade = medium
 type = nativecopper
@@ -81,18 +81,24 @@ Przykładowa struktura:
 }
 ```
 Tutaj:
-- icon_copper – identyfikator ikony.
-- ore|type=nativecopper – klucz klasyfikacji.
-- format – zapisany format nazwy.
-- color – zapisany kolor waypointa.
+- `icon_copper` – identyfikator ikony.
+- `ore` - kategoria tuż po np `game:`
+- `format` - zapisany format nazwy oraz służy do sprawdzania zmian pliku config
+- `type=nativecopper` – klucz klasyfikacji.
+- `name` – zapisany format nazwy jest prezentowany za pomocą `$0` w `format`.
+- `color` – zapisany kolor waypointa.
 
 ModData nie przechowuje pojedynczych waypointów jako gotowych punktów na mapie, tylko reguły pozwalające automatycznie rozpoznawać kolejne napotkane obiekty.
 
 ## 4. Automatyczne rozpoznawanie
 Przykładowo gracz wcześniej zapisał:
 ```json
-"ore|type=nativecopper"
-```
+{
+  "type=nativecopper": {
+    "name": "Ruda miedzi rodzimej",
+    "color": "#efa803"
+  }
+}
 Później znajduje nowy blok:
 ```txt
 game:ore-rich-nativecopper-chalk
@@ -101,24 +107,28 @@ grade = rich
 type = nativecopper
 rock = chalk
 ```
-UserCase:
-1. Rozpoznaje rodzinę ore.
-2. Pobiera type=nativecopper.
-3. Znajduje pasującą regułę w ModData.
-4. Pobiera aktualną nazwę bloku.
-5. Wstawia ją za $0 i grade za {grade}.
-6. Pobiera zapisaną ikonę i kolor.
-7. Automatycznie uzupełnia dane waypointa.
+Proces rozpoznawania:
+1. Mod rozpoznaje rodzinę ore na podstawie kodu bloku.
+2. Odczytuje z ModConfig pola klasyfikacji: type.
+3. Tworzy klucz type=nativecopper.
+4. Znajduje pasujący wpis w variants w ModData.
+5. Pobiera zapisaną wartość name: Ruda miedzi rodzimej.
+6. Pobiera aktualną wartość grade z Variant: rich.
+7. Stosuje format $0 ({grade}).
+8. Pobiera ikonę z nadrzędnego klucza icon_copper oraz kolor z dopasowanego wpisu.
+9. Uzupełnia dane waypointa.
 
 Wynik:
 Ruda miedzi rodzimej (rich)
 
 ## 5. Ważne szczegóły
-1. ModConfig nie zawiera danych waypointów gracza. Określa tylko sposób klasyfikacji i formatowania.
-2. ModData jest tworzony i uzupełniany przez gracza podczas odkrywania nowych obiektów.
-3. variant z ModConfig służy do ustalenia, jakie pola mają identyfikować grupę.
-4. Klucz w ModData zawiera konkretne wartości tych pól.
-5. Pola niewymienione w variant są ignorowane przy klasyfikacji.
-6. format w ModData może różnić się od domyślnego formatu ModConfig, ponieważ gracz może ustawić własną nazwę.
-7. Wartości takie jak medium, poor, rich są dynamicznie pobierane z Variant, a nie zapisane na stałe w formacie.
-8. flower|type oznacza alternatywne nazwy tego samego pola logicznego, natomiast przecinek w tablicy variant oznacza dodatkowe wymagane pole.
+1. ModConfig nie zawiera danych waypointów gracza. Określa sposób klasyfikacji i formatowania.
+2. ModData przechowuje preferencje gracza przypisane do ikon, rodzin i konkretnych kombinacji Variant.
+3. `variant` z ModConfig określa pola używane do budowania klucza klasyfikacji.
+4. Klucz w `variants` ModData zawiera wartości tych pól.
+5. Pola Variant niewymienione w `variant` są ignorowane przy klasyfikacji.
+6. `format` jest szablonem nazwy, a `name` przechowuje bazową nazwę wpisaną przez gracza.
+7. `$0` jest zastępowane przez `name` z dopasowanego wpisu ModData.
+8. `{grade}`, `{color}` i inne placeholdery są zastępowane aktualnymi wartościami z Variant.
+9. `flower|type` oznacza alternatywne nazwy tego samego pola logicznego. Pierwsza nazwa jest nazwą kanoniczną używaną w kluczu.
+10. Przecinek w tablicy `variant` oznacza dodatkowe wymagane pole (AND).
