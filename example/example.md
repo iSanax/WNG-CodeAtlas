@@ -105,7 +105,6 @@ Później znajduje nowy blok:
 game:ore-rich-nativecopper-chalk
 ```
 ```txt
-game:ore-rich-nativecopper-chalk
 Variant:
 grade = rich
 type = nativecopper
