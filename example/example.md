@@ -23,8 +23,8 @@ Przykład: gracz celuje w:
 ```txt
 game:ore-medium-nativecopper-andesite
 ```
-```txt
 Variant:
+```txt
 grade = medium
 type = nativecopper
 rock = andesite
@@ -106,8 +106,8 @@ Później znajduje nowy blok:
 ```txt
 game:ore-rich-nativecopper-chalk
 ```
-```txt
 Variant:
+```txt
 grade = rich
 type = nativecopper
 rock = chalk
