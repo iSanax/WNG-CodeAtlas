@@ -22,6 +22,8 @@ ModConfig określa:
 Przykład: gracz celuje w:
 ```txt
 game:ore-medium-nativecopper-andesite
+```
+```txt
 Variant:
 grade = medium
 type = nativecopper
