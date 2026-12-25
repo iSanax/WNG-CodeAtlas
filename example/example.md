@@ -103,6 +103,9 @@ Przykładowo gracz wcześniej zapisał:
 Później znajduje nowy blok:
 ```txt
 game:ore-rich-nativecopper-chalk
+```
+```txt
+game:ore-rich-nativecopper-chalk
 Variant:
 grade = rich
 type = nativecopper
