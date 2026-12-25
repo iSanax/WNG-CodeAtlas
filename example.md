@@ -47,19 +47,35 @@ Przykładowa struktura:
 ```json
 {
   "icon_edelweiss": {
-    "flower|flower=edelweiss|color=null": {
-      "format": "moja_nazwa ({color})",
-      "color": "#32d67c"
+    "flower": {
+      "format": "$0 ({color})",
+      "variants": [
+        {
+          "flower=edelweiss|color=null": {
+            "name": "moja_nazwa",
+            "color": "#32d67c"
+          }
+        }
+      ]
     }
   },
   "icon_copper": {
-    "ore|type=nativecopper": {
-      "format": "Ruda miedzi rodzimej ({grade})",
-      "color": "#efa803"
-    },
-    "ore|type=malachite": {
-      "format": "Ruda malachitu ({grade})",
-      "color": "#32d67c"
+    "ore": {
+      "format": "$0 ({grade})",
+      "variants": [
+        {
+          "type=nativecopper": {
+            "name": "Ruda miedzi rodzimej",
+            "color": "#efa803"
+          }
+        },
+        {
+          "type=malachite": {
+            "name": "Ruda malachitu",
+            "color": "#32d67c"
+          }
+        }
+      ]
     }
   }
 }
