@@ -1,14 +1,18 @@
 ## 1. ModConfig – definicja klasyfikacji
 ```json
 {
-  "flower": {
-    "format": "$0 ({color})",
-    "variant": ["flower|type", "color"]
+  "version": 1,
+  "block": {
+    "flower": {
+      "format": "$0 ({color})",
+      "variant": ["flower|type", "color"]
+    },
+    "ore": {
+      "format": "$0 ({grade})",
+      "variant": ["type"]
+    }
   },
-  "ore": {
-    "format": "$0 ({grade})",
-    "variant": ["type"]
-  }
+  "entity": {}
 }
 ```
 ModConfig określa:
@@ -48,49 +52,45 @@ Gracz wpisuje własną nazwę, wybiera ikonę i kolor. Po zapisaniu mod tworzy o
 Przykładowa struktura:
 ```json
 {
-  "icon_edelweiss": {
+  "version": 1,
+  "block": {
     "flower": {
       "format": "$0 ({color})",
-      "variants": [
-        {
-          "flower=edelweiss|color=null": {
-            "name": "moja_nazwa",
-            "color": "#32d67c"
-          }
+      "variants": {
+        "flower=edelweiss|color=null": {
+          "name": "moja_nazwa",
+          "icon": "icon_edelweiss",
+          "color": "#32d67c"
         }
-      ]
-    }
-  },
-  "icon_copper": {
+      }
+    },
     "ore": {
       "format": "$0 ({grade})",
-      "variants": [
-        {
-          "type=nativecopper": {
-            "name": "Ruda miedzi rodzimej",
-            "color": "#efa803"
-          }
+      "variants": {
+        "type=nativecopper": {
+          "name": "Ruda miedzi rodzimej",
+          "icon": "icon_copper",
+          "color": "#efa803"
         },
-        {
-          "type=malachite": {
-            "name": "Ruda malachitu",
-            "color": "#32d67c"
-          }
+        "type=malachite": {
+          "name": "Ruda malachitu",
+          "icon": "icon_copper",
+          "color": "#32d67c"
         }
-      ]
-    }
-  },
-  "icon_bone": {
-    "bonysoil":{
+      }
+    },
+    "bonysoil": {
       "format": "$0",
-      "variants": [
+      "variants": {
         "": {
           "name": "Bony soil",
+          "icon": "icon_bone",
           "color": "#ffffff"
         }
-      ]
+      }
     }
-  }
+  },
+  "entity": {}
 }
 ```
 Tutaj:
@@ -107,9 +107,20 @@ ModData nie przechowuje pojedynczych waypointów jako gotowych punktów na mapie
 Przykładowo gracz wcześniej zapisał:
 ```json
 {
-  "type=nativecopper": {
-    "name": "Ruda miedzi rodzimej",
-    "color": "#efa803"
+  "version": 1,
+  "block": {
+    "icon_copper": {
+      "ore": {
+        "format": "$0 ({grade})",
+        "variants": {
+          "type=nativecopper": {
+            "name": "Ruda miedzi rodzimej",
+            "icon": "icon_copper",
+            "color": "#efa803"
+          }
+        }
+      }
+    }
   }
 }
 ```
@@ -131,7 +142,7 @@ Proces rozpoznawania:
 5. Pobiera zapisaną wartość name: Ruda miedzi rodzimej.
 6. Pobiera aktualną wartość grade z Variant: rich.
 7. Stosuje format $0 ({grade}).
-8. Pobiera ikonę z nadrzędnego klucza icon_copper oraz kolor z dopasowanego wpisu.
+8. Pobiera nazwe, ikonę i kolor z variantu.
 9. Uzupełnia dane waypointa.
 
 Wynik:
